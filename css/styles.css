@@ -444,6 +444,8 @@ footer p {
   padding: 15px;
   border-top: 1px solid #222;
   font-size: 11px;
+  position: relative;
+  top: -50px;
 }
 
 .drawer {
