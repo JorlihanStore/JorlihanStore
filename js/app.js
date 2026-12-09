@@ -889,15 +889,6 @@ document
       renderCart();
     }),
   );
-document.getElementById("copyCoupon")?.addEventListener("click", () => {
-  navigator.clipboard?.writeText(COUPON_CODE.toLowerCase());
-  toast(`Cupón ${COUPON_CODE.toLowerCase()} copiado`);
-});
-document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  e.target.reset();
-  toast("¡Suscripción realizada!");
-});
 document.getElementById("searchInput")?.addEventListener("input", (e) => {
   const catalogInput = document.getElementById("catalogSearch");
   if (catalogInput) {
