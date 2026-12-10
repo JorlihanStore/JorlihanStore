@@ -231,7 +231,7 @@ nav a:hover {
 }
 .filters {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1fr 220px 220px;
   gap: 12px;
 }
 .filters input,
@@ -311,14 +311,21 @@ nav a:hover {
   top: 12px;
   background: #fff;
   border: 0;
+  box-sizing: border-box;
   width: 38px;
   height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
   border-radius: 50%;
   font-size: 20px;
+  line-height: 38px;
+  text-align: center;
   z-index: 2;
 }
 .fav.active {
   color: var(--accent);
+  font-size: 24px;
 }
 .badge {
   position: absolute;
@@ -390,8 +397,9 @@ footer {
   color: #fff;
   padding: 55px 7%;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 30px;
+  align-items: center;
 }
 footer h4 {
   margin-bottom: 12px;
@@ -400,7 +408,6 @@ footer > div:first-child {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform: translateY(-25px);
 }
 footer .brand {
   flex-direction: column;
@@ -418,8 +425,7 @@ footer .brand span {
   color: #aaa;
   margin: 0;
   text-align: center;
-  transform: translateY(-15px);
-
+  transform: translateY(-5px);
 }
 
 .footer-brand-icon {
@@ -429,6 +435,20 @@ footer .brand span {
   object-fit: cover;
   border-radius: 8px;
   margin: 0;
+}
+.footer-dispatch {
+  text-align: center;
+}
+.footer-dispatch h4 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+.footer-dispatch p {
+  color: #aaa;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 4px 0;
+  transform: translateY(-15px);
 }
 footer a,
 footer p {
@@ -771,6 +791,17 @@ footer p {
   height: 36px;
   border: 1px solid #ddd;
   background: #fff;
+}
+.quantity button:disabled,
+.qty button:disabled,
+.detail-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.stock-status {
+  color: #b33a3a;
+  font-weight: 700;
+  margin: 12px 0;
 }
 .detail-actions {
   display: flex;

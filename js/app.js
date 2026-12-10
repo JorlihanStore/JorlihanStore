@@ -1,116 +1,25 @@
 let products = [
   {
     id: 1,
-    name: "Polera Oversize Black",
-    category: "poleras",
-    price: 15990,
-    oldPrice: 19990,
-    colors: ["Negro", "Blanco"],
-    sizes: ["S", "M", "L", "XL"],
-    image: "img/shakira.jpeg",
-    desc: "Polera oversize de algodón, corte relajado y acabado premium.",
+    name: "Calcetines Jordan Negros x 3 Pares",
+    category: "calcetines jordan",
+    price: 5000,
+    colors: ["Negro"],
+    sizes: ["L 24 cm - 30 cm"],
+    stock: 2,
+    image: "img/calcetines jordan/nego.jpeg",
+    desc: "Calcetines Jordan negros, cómodos y pensados para uso diario.",
   },
   {
     id: 2,
-    name: "Polera Essential White",
-    category: "poleras",
-    price: 12990,
-    colors: ["Blanco", "Negro"],
-    sizes: ["S", "M", "L", "XL"],
-    image:
-      "https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=900&q=80",
-    desc: "Básico esencial para combinar con cualquier look.",
-  },
-  {
-    id: 3,
-    name: "Cargo Urban Black",
-    category: "pantalones",
-    price: 29990,
-    oldPrice: 34990,
-    colors: ["Negro", "Verde"],
-    sizes: ["38", "40", "42", "44"],
-    image:
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
-    desc: "Pantalón cargo de inspiración urbana con múltiples bolsillos.",
-  },
-  {
-    id: 4,
-    name: "Jeans Straight Blue",
-    category: "pantalones",
-    price: 27990,
-    colors: ["Azul"],
-    sizes: ["38", "40", "42", "44"],
-    image:
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
-    desc: "Jeans rectos de tiro cómodo y acabado clásico.",
-  },
-  {
-    id: 5,
-    name: "Chaqueta Denim Classic",
-    category: "chaquetas",
-    price: 39990,
-    colors: ["Azul", "Negro"],
-    sizes: ["S", "M", "L", "XL"],
-    image:
-      "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=900&q=80",
-    desc: "Chaqueta denim versátil para usar todo el año.",
-  },
-  {
-    id: 6,
-    name: "Chaqueta Puffer Black",
-    category: "chaquetas",
-    price: 44990,
-    oldPrice: 54990,
-    colors: ["Negro"],
-    sizes: ["S", "M", "L", "XL"],
-    image:
-      "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=900&q=80",
-    desc: "Abrigo acolchado ligero para los días fríos.",
-  },
-  {
-    id: 7,
-    name: "Sneaker Urban White",
-    category: "zapatillas",
-    price: 49990,
-    colors: ["Blanco", "Negro"],
-    sizes: ["39", "40", "41", "42", "43"],
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-    desc: "Zapatilla urbana cómoda para uso diario.",
-  },
-  {
-    id: 8,
-    name: "Sneaker Street Black",
-    category: "zapatillas",
-    price: 59990,
-    oldPrice: 69990,
-    colors: ["Negro", "Blanco"],
-    sizes: ["39", "40", "41", "42", "43"],
-    image:
-      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
-    desc: "Diseño street con amortiguación y estética minimalista.",
-  },
-  {
-    id: 9,
-    name: "Gorro Urban",
-    category: "accesorios",
-    price: 9990,
-    colors: ["Negro", "Gris"],
-    sizes: ["Única"],
-    image:
-      "https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?auto=format&fit=crop&w=900&q=80",
-    desc: "Gorro clásico para completar tu outfit.",
-  },
-  {
-    id: 10,
-    name: "Mochila Street",
-    category: "accesorios",
-    price: 24990,
-    colors: ["Negro"],
-    sizes: ["Única"],
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
-    desc: "Mochila urbana resistente y funcional.",
+    name: "Calcetines Jordan Blancos x 3 Pares",
+    category: "calcetines jordan",
+    price: 5000,
+    colors: ["Blanco"],
+    sizes: ["L 24 cm - 30 cm"],
+    stock: 2,
+    image: "img/calcetines jordan/blanco.jpeg",
+    desc: "Calcetines Jordan blancos, cómodos y pensados para uso diario.",
   },
 ];
 
@@ -141,6 +50,8 @@ function validateCatalogProducts(data) {
       Array.isArray(product.sizes) &&
       product.sizes.length > 0 &&
       product.sizes.every(isNonEmptyString) &&
+      Number.isInteger(product.stock) &&
+      product.stock >= 0 &&
       isNonEmptyString(product.image) &&
       isNonEmptyString(product.desc);
 
@@ -392,6 +303,15 @@ function toggleFavorite(id) {
 function addToCart(id, size, color, qty = 1) {
   const p = findProduct(id);
   if (!p) return;
+  const stock = Number.isInteger(p.stock) ? p.stock : 0;
+  const cartQty = cart
+    .filter((item) => item.id === id)
+    .reduce((sum, item) => sum + item.qty, 0);
+  if (cartQty >= stock) {
+    toast(`Solo hay ${stock} pares disponibles.`);
+    return;
+  }
+  qty = Math.min(qty, stock - cartQty);
   const key = `${id}-${size}-${color}`;
   const found = cart.find((x) => x.key === key);
   found
@@ -416,6 +336,17 @@ function addToCart(id, size, color, qty = 1) {
 function changeQty(key, delta) {
   const item = cart.find((x) => x.key === key);
   if (!item) return;
+  const product = findProduct(item.id);
+  const stock = product && Number.isInteger(product.stock) ? product.stock : 0;
+  if (delta > 0) {
+    const cartQty = cart
+      .filter((cartItem) => cartItem.id === item.id)
+      .reduce((sum, cartItem) => sum + cartItem.qty, 0);
+    if (cartQty >= stock) {
+      toast(`Solo hay ${stock} pares disponibles.`);
+      return;
+    }
+  }
   item.qty += delta;
   if (item.qty <= 0) cart = cart.filter((x) => x.key !== key);
   save();
@@ -471,8 +402,14 @@ function renderCart() {
   box.innerHTML = cart.length
     ? cart
         .map(
-          (i) =>
-            `<div class="cart-item"><img src="${i.image}" alt="${i.name}"><div><h4>${i.name}</h4><small>Talla: ${i.size} · Color: ${i.color}</small><div class="qty"><button onclick="changeQty('${i.key}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${i.key}',1)">+</button></div></div><div><strong>${money(i.price * i.qty)}</strong><button class="remove" onclick="removeCart('${i.key}')">✕</button></div></div>`,
+          (i) => {
+            const product = findProduct(i.id);
+            const stock = product && Number.isInteger(product.stock) ? product.stock : 0;
+            const cartQty = cart
+              .filter((cartItem) => cartItem.id === i.id)
+              .reduce((sum, cartItem) => sum + cartItem.qty, 0);
+            return `<div class="cart-item"><img src="${i.image}" alt="${i.name}"><div><h4>${i.name}</h4><small>Talla: ${i.size} · Color: ${i.color}</small><div class="qty"><button onclick="changeQty('${i.key}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${i.key}',1)"${cartQty >= stock ? " disabled" : ""}>+</button></div></div><div><strong>${money(i.price * i.qty)}</strong><button class="remove" onclick="removeCart('${i.key}')">✕</button></div></div>`;
+          },
         )
         .join("")
     : "<p>Tu carrito está vacío.</p>";
@@ -626,7 +563,12 @@ function initDetail() {
   let size = p.sizes[0],
     color = p.colors[0],
     qty = 1;
-  root.innerHTML = `<div class="detail"><div class="detail-image"><img src="${p.image}" alt="${p.name}"></div><div class="detail-info"><p class="eyebrow">${p.category.toUpperCase()}</p><h1>${p.name}</h1><div class="detail-price">${money(p.price)} ${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><p class="detail-description">${p.desc}</p><div class="option-label">TALLA</div><div class="options" id="sizes">${p.sizes.map((s, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}</div><div class="option-label">COLOR</div><div class="options" id="colors">${p.colors.map((c, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-color="${c}">${c}</button>`).join("")}</div><div class="quantity"><strong>Cantidad</strong><button id="minus">−</button><span id="qty">1</span><button id="plus">+</button></div><div class="detail-actions"><button class="btn btn-dark" id="addDetail">Agregar al carrito</button><button class="btn" id="favDetail">♡ Favorito</button></div></div></div>`;
+  const cartQty = cart
+    .filter((item) => item.id === p.id)
+    .reduce((sum, item) => sum + item.qty, 0);
+  const availableStock = Math.max(0, p.stock - cartQty);
+  if (availableStock === 0) qty = 0;
+  root.innerHTML = `<div class="detail"><div class="detail-image"><img src="${p.image}" alt="${p.name}"></div><div class="detail-info"><p class="eyebrow">${p.category.toUpperCase()}</p><h1>${p.name}</h1><div class="detail-price">${money(p.price)} ${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><p class="detail-description">${p.desc}</p><p class="stock-status">Solo hay ${p.stock} pares disponibles en stock.</p><div class="option-label">TALLA</div><div class="options" id="sizes">${p.sizes.map((s, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}</div><div class="option-label">COLOR</div><div class="options" id="colors">${p.colors.map((c, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-color="${c}">${c}</button>`).join("")}</div><div class="quantity"><strong>Cantidad</strong><button id="minus">−</button><span id="qty">${qty}</span><button id="plus"${availableStock === 0 ? " disabled" : ""}>+</button></div><div class="detail-actions"><button class="btn btn-dark" id="addDetail"${availableStock === 0 ? " disabled" : ""}>Agregar al carrito</button><button class="btn" id="favDetail">♡ Favorito</button></div></div></div>`;
   syncDetailFavButton(p.id);
   document.querySelectorAll("#sizes .option").forEach(
     (b) =>
@@ -649,10 +591,14 @@ function initDetail() {
       }),
   );
   document.getElementById("minus").onclick = () => {
-    qty = Math.max(1, qty - 1);
+    qty = Math.max(availableStock === 0 ? 0 : 1, qty - 1);
     document.getElementById("qty").textContent = qty;
   };
   document.getElementById("plus").onclick = () => {
+    if (qty >= availableStock) {
+      toast(`Solo hay ${p.stock} pares disponibles.`);
+      return;
+    }
     qty++;
     document.getElementById("qty").textContent = qty;
   };
