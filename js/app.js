@@ -1,7 +1,7 @@
 let products = [
   {
     id: 1,
-    name: "Calcetines Jordan Negros x 3 Pares",
+    name: "Jordan Everyday - Calcetines (3 pares) Negro",
     category: "calcetines jordan",
     price: 5000,
     colors: ["Negro"],
@@ -12,7 +12,7 @@ let products = [
   },
   {
     id: 2,
-    name: "Calcetines Jordan Blancos x 3 Pares",
+    name: "Jordan Everyday - Calcetines (3 pares) Blanco",
     category: "calcetines jordan",
     price: 5000,
     colors: ["Blanco"],
