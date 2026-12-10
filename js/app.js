@@ -91,7 +91,7 @@ const WHATSAPP_PHONE = "56930987279";
 const COUPON_CODE = "JORLIHAN40";
 const COUPON_RATE = 0.15;
 const FREE_SHIPPING_THRESHOLD = 60000;
-const SHIPPING_COST = 3990;
+const SHIPPING_COST = 2990;
 const CHECKOUT_FIELDS = [
   "buyerName",
   "buyerPhone",
@@ -413,19 +413,14 @@ function renderCart() {
         )
         .join("")
     : "<p>Tu carrito está vacío.</p>";
-  const t = totals();
-  ["cartSubtotal", "cartDiscount", "cartShipping", "cartTotal"].forEach(
-    (id, idx) => {
+  const t = totals("pickup");
+  ["cartSubtotal", "cartTotal"].forEach((id) => {
     const e = document.getElementById(id);
-    if (e)
-      e.textContent = [
-        money(t.subtotal),
-        "-" + money(t.discount),
-        t.shipping ? money(t.shipping) : "Gratis",
-        money(t.total),
-      ][idx];
-    },
-  );
+    if (e) {
+      e.textContent =
+        id === "cartSubtotal" ? money(t.subtotal) : money(t.total);
+    }
+  });
 }
 function openDrawer() {
   document.getElementById("cartDrawer")?.classList.add("open");
@@ -567,8 +562,7 @@ function initDetail() {
     .filter((item) => item.id === p.id)
     .reduce((sum, item) => sum + item.qty, 0);
   const availableStock = Math.max(0, p.stock - cartQty);
-  if (availableStock === 0) qty = 0;
-  root.innerHTML = `<div class="detail"><div class="detail-image"><img src="${p.image}" alt="${p.name}"></div><div class="detail-info"><p class="eyebrow">${p.category.toUpperCase()}</p><h1>${p.name}</h1><div class="detail-price">${money(p.price)} ${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><p class="detail-description">${p.desc}</p><p class="stock-status">Solo hay ${p.stock} pares disponibles en stock.</p><div class="option-label">TALLA</div><div class="options" id="sizes">${p.sizes.map((s, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}</div><div class="option-label">COLOR</div><div class="options" id="colors">${p.colors.map((c, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-color="${c}">${c}</button>`).join("")}</div><div class="quantity"><strong>Cantidad</strong><button id="minus">−</button><span id="qty">${qty}</span><button id="plus"${availableStock === 0 ? " disabled" : ""}>+</button></div><div class="detail-actions"><button class="btn btn-dark" id="addDetail"${availableStock === 0 ? " disabled" : ""}>Agregar al carrito</button><button class="btn" id="favDetail">♡ Favorito</button></div></div></div>`;
+  root.innerHTML = `<div class="detail"><div class="detail-image"><img src="${p.image}" alt="${p.name}"></div><div class="detail-info"><p class="eyebrow">${p.category.toUpperCase()}</p><h1>${p.name}</h1><div class="detail-price">${money(p.price)} ${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><p class="detail-description">${p.desc}</p><p class="stock-status">Solo hay ${p.stock} pares disponibles en stock.</p><div class="option-label">TALLA</div><div class="options" id="sizes">${p.sizes.map((s, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}</div><div class="option-label">COLOR</div><div class="options" id="colors">${p.colors.map((c, i) => `<button class="option ${i === 0 ? "selected" : ""}" data-color="${c}">${c}</button>`).join("")}</div><div class="quantity"><strong>Cantidad</strong><button id="minus">−</button><span id="qty">${qty}</span><button id="plus">+</button></div><div class="detail-actions"><button class="btn btn-dark" id="addDetail">Agregar al carrito</button><button class="btn" id="favDetail">♡ Favorito</button></div></div></div>`;
   syncDetailFavButton(p.id);
   document.querySelectorAll("#sizes .option").forEach(
     (b) =>
@@ -809,16 +803,6 @@ document
   ?.addEventListener("click", () =>
     document.getElementById("mainNav")?.classList.toggle("mobile-open"),
   );
-document.getElementById("applyCoupon")?.addEventListener("click", () => {
-  const val = document.getElementById("couponInput").value.trim().toUpperCase();
-  if (val === COUPON_CODE) {
-    coupon = val;
-    save();
-    renderCart();
-    checkoutSummary();
-    toast("Cupón aplicado: 15% de descuento sobre el total de tus productos.");
-  } else toast("Cupón no válido");
-});
 document.getElementById("checkoutBtn")?.addEventListener("click", () => {
   if (!cart.length) return toast("Agrega productos antes de pagar");
   applyUserToCheckout();
@@ -913,9 +897,6 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
   closeModal("checkoutModal");
   toast("Abriendo WhatsApp para coordinar tu pedido");
 });
-
-const couponInput = document.getElementById("couponInput");
-if (couponInput && coupon) couponInput.value = coupon;
 
 CHECKOUT_FIELDS.forEach((id) => {
   const field = document.getElementById(id);
